@@ -435,7 +435,11 @@ else
     % If you don't want to run the batch of models again, but you're
     % running this script, try to load the results of previous runs and
     % plot them
-    data = load('thg_results.mat');
+    % load the most recently saved results (thg_results<yymmdd>_<hhMM>.mat)
+    files = dir('thg_results*_*.mat');
+    assert(~isempty(files), 'No saved results found; run once with calculate_curves = true');
+    [~, newest] = max([files.datenum]);
+    data = load(files(newest).name);
     red1_red2_energy_vec = data.red1_red2_energy_vec;
     shg_red1_energy_out = data.shg_red1_energy_out;
     shg_red2_energy_out = data.shg_red2_energy_out;
@@ -443,6 +447,10 @@ else
     thg_red1_energy_out = data.thg_red1_energy_out;
     thg_red2_energy_out = data.thg_red2_energy_out;
     thg_blue_energy_out = data.thg_blue_energy_out;
+    thg_red1_pulse_m2s = data.thg_red1_pulse_m2s;
+    thg_red2_pulse_m2s = data.thg_red2_pulse_m2s;
+    thg_blue_pulse_m2s = data.thg_blue_pulse_m2s;
+    shg_inputs = data.shg_inputs;
 end
 
 % plot the output energies we calculated in the batch loop
@@ -514,7 +522,8 @@ if calculate_curves
         'shg_blue_energy_out', 'thg_red1_energy_out', 'thg_red2_energy_out', ...
         'thg_blue_energy_out', 'shg_output_filename', ...
         'dx', 'dy', 'dt', 'thg_r1_energy_in', ...
-        'thg_r2_energy_in', 'thg_bl_energy_in', 'shg_problem', 'thg_problem');
+        'thg_r2_energy_in', 'thg_bl_energy_in', 'shg_problem', 'thg_problem', ...
+        'thg_red1_pulse_m2s', 'thg_red2_pulse_m2s', 'thg_blue_pulse_m2s');
 end
 
 

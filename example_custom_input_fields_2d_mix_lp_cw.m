@@ -164,7 +164,7 @@ if calculate_curves
         red1_output_powers(K) = output_red1{K}.data(:,2);   % pick output power from output file
         red2_output_powers(K) = output_red2{K}.data(:,2);   % pick output power from output file
         blue_output_powers(K) = output_blue{K}.data(:,2);   % pick output power from output file
-        efficiencies(K) = blue_output_powers(K)./(red2_output_powers(K)+red1_output_powers(K));
+        efficiencies(K) = blue_output_powers(K)./(2*red1red2_power_list(K)); % blue output power / total red input power
         
         % display results of this iteration in command window
         fprintf(1,'Run %i of %i: input red power = %.4g W; output red power = %.4g W; output blue power = %.4g W; efficiency = %.4f\n', ...

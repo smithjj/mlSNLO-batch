@@ -74,7 +74,6 @@ if calculate_curves
 %         close_handle(); % call the 'Close figure' callback
     end
 end
-keyboard;
 %% plot output spectra
 fh = figure; % make new output figure
 ax = axes('Parent',fh); % make new axes in the new figure
@@ -91,5 +90,5 @@ for K = 1:length(delta_k_list) % loop over vector of phase mismatches
 end
 lh = legend(ax,lstrings,'Location','Best'); % make legend in this axis using the strings we generated earlier
 xlabel(ax,'Frequency [THz]'); % label x axis
-ylabel(ax,'Blue wave spectral power density [arb]'); % label y axis
+ylabel(ax,'Red1 wave spectral power density [arb]'); % label y axis
 xlim(ax,[min(bx1),max(bx2)]); % set x axis limits to be lowest and highest frequencies with substantial powers

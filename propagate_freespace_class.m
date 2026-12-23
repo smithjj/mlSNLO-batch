@@ -57,17 +57,18 @@ classdef propagate_freespace_class
                 Nxvec = cat(2, 0:(Nx/2), (-floor(Nx/2)) : -1);
                 Nxsq_vec = Nxvec.^2;
                 phasex  = repmat(pi*(Nx*dx).^(-2).*(obj.wavelength),[1,Nx]).*Nxsq_vec;
-            else
-                phasex = repmat(pi*(Nx*dx).^(-2).*circshift(((1:Nx)-0.5*Nx).^2,[0,-(0.5*Nx-1)]),[Ny,1]).' .* obj.wavelength;
+            else % # pts is even value; easy-peasy:
+                phasex  = repmat(pi*(Nx*dx).^(-2).*(obj.wavelength),[1,Nx]).*circshift(((1:Nx)-0.5*Nx).^2,[0,-(0.5*Nx-1)]);
             end
+
             if mod(Ny,2)
-                % Odd # pts
                 Nyvec = cat(2, 0:(Ny/2), (-floor(Ny/2)) : -1);
                 Nysq_vec = Nyvec.^2;
-                phasey = repmat(pi*(Ny*dx).^(-2).*(obj.wavelength),[1,Ny]).*Nysq_vec;
+                phasey  = repmat(pi*(Ny*dy).^(-2).*(obj.wavelength),[1,Ny]).*Nysq_vec;
             else
-                phasey = repmat(pi*(Ny*dy).^(-2).*circshift(((1:Ny)-0.5*Ny).^2,[0,-(0.5*Ny-1)]),[Ny,1]) .* obj.wavelength;
+                phasey  = repmat(pi*(Ny*dy).^(-2).*(obj.wavelength),[1,Ny]).*circshift(((1:Ny)-0.5*Ny).^2,[0,-(0.5*Ny-1)]);
             end
+
             N = demag;
 
             phasexy = (repmat(phasex.',[1,Ny])+repmat(phasey,[Nx,1]));
@@ -100,7 +101,8 @@ classdef propagate_freespace_class
                     % field_lensed      = exp(1i*real_lens_curvature_func(lens_roc(K))).*obj.input_field(:,:,J);
                     field_lensed      = complex_phase_lens_curvature_func(lens_roc(K)).*obj.input_field(:,:,J);
                     field_prop_lensed = propagateFcn(field_lensed, prop_phase(D(K)))/N;
-                    outfield(:,:,J,K) = exp(-1i*real_lens_curvature_func(lens_roc(K))).*field_prop_lensed;
+                    % the output grid is N times larger, so the exit lens phase is N times the input-grid value
+                    outfield(:,:,J,K) = exp(-1i*N*real_lens_curvature_func(lens_roc(K))).*field_prop_lensed;
                 end
             end
             
