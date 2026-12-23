@@ -6,7 +6,7 @@ Reviewed at commit `65711c3`. No example scripts were modified (`Msquared_class.
 
 ## Fix first
 
-**Follow-up:** items 2, 3, 4 and 6 have since been fixed (not yet run in MATLAB). Testing item 4 also found that `propagate_demag` returned the wrong output phase (missing a factor of `demag`), and item 6 also needed the beam-quality arrays saved; both are fixed. The entries below describe commit `65711c3`.
+**Follow-up:** items 2, 3, 4 and 6 have since been fixed. `propagate_demag` passed a MATLAB test against an analytic Gaussian (max field error 3.55e-14); the other fixes have not been run. Testing item 4 also found that `propagate_demag` returned the wrong output phase (missing a factor of `demag`), and item 6 also needed the beam-quality arrays saved; both are fixed. The entries below describe commit `65711c3`.
 
 | # | Script | Problem |
 |---|--------|---------|
