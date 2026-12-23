@@ -189,8 +189,8 @@ classdef Msquared_class
             M2_x_corrected          = sqrt(wx0squared_fl_corrected)*sqrt(wkxsquared_fl(1))/2; % Equation 7.120
             M2_y_corrected          = sqrt(wy0squared_fl_corrected)*sqrt(wkysquared_fl(1))/2;  % Equation 7.120
 
-            z0x                     = k0^2*wxsquared_fl./(Rx.*wkxsquared_fl); % distance of sample plane downstream from focus
-            z0y                     = k0^2*wysquared_fl./(Ry.*wkysquared_fl); % distance of sample plane downstream from focus
+            z0x                     = k0^2*wxsquared_fl(1)./(Rx_corrected.*wkxsquared_fl(1)); % distance of sample plane downstream from focus
+            z0y                     = k0^2*wysquared_fl(1)./(Ry_corrected.*wkysquared_fl(1)); % distance of sample plane downstream from focus
 
             % Collect all the results as data struct fields in the 'results' class property
             obj.results.pulse_M2_x      = M2_x_corrected;
@@ -414,10 +414,11 @@ classdef Msquared_class
                 %z0y = k0^2 .* wy.^2 ./ (Ry_corrected.*wky_original.^2);
 
             % Collect into results class property
-				z0x2 = -k0^2 .* wx.^2 ./ (Rx_corrected.*wkx_original.^2); % dist to focus
-                z0y2 = -k0^2 .* wy.^2 ./ (Ry_corrected.*wky_original.^2); % dist to focus
-                z0x  = pi.*sqrt(wx0squared)./(M2_x*obj.wavelength).*sqrt(wx.^2 - wx0squared); % dist to focus
-                z0y  = pi.*sqrt(wy0squared)./(M2_y*obj.wavelength).*sqrt(wy.^2 - wy0squared); % dist to focus
+				% z0 is the distance of the sample plane from the focus, positive when the plane is downstream of it
+				z0x2 = k0^2 .* wx.^2 ./ (Rx_corrected.*wkx_original.^2);
+                z0y2 = k0^2 .* wy.^2 ./ (Ry_corrected.*wky_original.^2);
+                z0x  = z0x2;
+                z0y  = z0y2;
                 obj.results.z0x2        = z0x2; % 
                 obj.results.z0y2        = z0y2; % 
 				obj.results.z0x         = z0x; % dist to focus

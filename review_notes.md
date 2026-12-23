@@ -1,6 +1,6 @@
 # Review notes: mlSNLO-batch example scripts
 
-Reviewed at commit `65711c3`. No scripts were modified.
+Reviewed at commit `65711c3`. No example scripts were modified (`Msquared_class.m` was fixed later, see the end).
 
 **Method and limits.** MATLAB and mlSNLO were not available, so no script was run. Findings come from reading the code and helpfiles, hand estimates, and a few independent Python models (plane-wave or on-axis coupled-wave equations, textbook Sellmeier fits). Those models are not mlSNLO: use their numbers for size and trend only. Anything depending on mlSNLO internals is marked **(check)**.
 
@@ -224,6 +224,8 @@ Reviewed at commit `65711c3`. No scripts were modified.
 - README links `mlSNLO_function_input_data_structures.md`; the file is `docs/inputs_all_functions.md`.
 
 ## Msquared_class.m (added later)
+
+**Update:** the two `z0` items below were then fixed in the class. All `z0` outputs are now signed, positive with the sample plane downstream of the focus. Not run in MATLAB. Line numbers below refer to commit `65711c3`.
 
 No script in the repository calls this class. The `z0` formulas were ported to Python and tested on ideal Gaussian beams (50 µm waist, 1 µm wavelength, sample plane at ±5 and ±15 mm).
 
