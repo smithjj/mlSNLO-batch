@@ -225,7 +225,7 @@ Reviewed at commit `65711c3`. No example scripts were modified (`Msquared_class.
 
 ## Msquared_class.m (added later)
 
-**Update:** the two `z0` items below were then fixed in the class. All `z0` outputs are now signed, positive with the sample plane downstream of the focus. Not run in MATLAB. Line numbers below refer to commit `65711c3`.
+**Update:** the two `z0` items below were then fixed in the class. All `z0` outputs are now signed, positive with the sample plane downstream of the focus. Checked in MATLAB (run by the repository owner) with the sample plane at +15 mm: `z0x`, `z0x2` and `pulse_z0x` all gave 15.000 mm, M² 1.0000. Line numbers below refer to commit `65711c3`.
 
 No script in the repository calls this class. The `z0` formulas were ported to Python and tested on ideal Gaussian beams (50 µm waist, 1 µm wavelength, sample plane at ±5 and ±15 mm).
 
