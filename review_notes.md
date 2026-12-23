@@ -198,7 +198,7 @@ Reviewed at commit `65711c3`. No example scripts were modified (`Msquared_class.
 
 ### example_script_opg_vary_deltak.m
 - `keyboard;` and wrong label (item 2); header describes 2D-mix-SP SHG.
-- 0.3 ps grid is too short for 100 fs pulses with 156 fs walk-off; `nt = 1024` then gives a 0.3 fs step. About 2 ps with `nt = 1024` is more suitable (±256 THz). A MATLAB run also showed sharp spectral peaks at 302·√n THz: these fit numerical phase matching at the z step (GDD 104 fs²/mm, `nz = 30`), not physics. `example_script_opg_vary_pump_energy.m` uses the same step and a ±853 THz range, so expect the same there.
+- 0.3 ps grid is too short for 100 fs pulses with 156 fs walk-off; `nt = 1024` then gives a 0.3 fs step. About 2 ps with `nt = 1024` is more suitable (±256 THz); this and `nz = 100` have since been set in both OPG batch scripts. A MATLAB run also showed sharp spectral peaks at 302·√n THz: these fit numerical phase matching at the z step (GDD 104 fs²/mm, `nz = 30`), not physics. `example_script_opg_vary_pump_energy.m` uses the same step and a ±853 THz range, so expect the same there.
 - Gain half-width exceeds the ±15 /mm sweep, and spectra are normalized, so expect little visible tuning.
 - Idler spectra are loaded and never plotted. No `clear inputs`.
 
