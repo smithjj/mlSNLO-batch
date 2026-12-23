@@ -222,3 +222,14 @@ Reviewed at commit `65711c3`. No scripts were modified.
 ## Repository documentation
 - README links `example_prop_2d_mix_lp_shg_and_thg_generation.m`; the file is `example_2d_mix_lp_shg_and_thg_generation_with_propagation.m`.
 - README links `mlSNLO_function_input_data_structures.md`; the file is `docs/inputs_all_functions.md`.
+
+## Msquared_class.m (added later)
+
+No script in the repository calls this class. The `z0` formulas were ported to Python and tested on ideal Gaussian beams (50 µm waist, 1 µm wavelength, sample plane at ±5 and ±15 mm).
+
+- **`pulse_z0x`, `pulse_z0y` are wrong** (lines 192–193). They use the 3-element per-pass arrays `Rx`, `wxsquared_fl`, `wkxsquared_fl`, so each returns three numbers. At a true +15 mm the port gives [14.88, 0.54, 0.0009] mm. Only the first is near, and it ignores the curvature corrections. Use:
+  - `z0x = k0^2*wxsquared_fl(1)/(Rx_corrected*wkxsquared_fl(1));`
+  - `z0y = k0^2*wysquared_fl(1)/(Ry_corrected*wkysquared_fl(1));`
+- **Three sign conventions** for true z = distance of the sample plane downstream of the focus: `pulse_z0x` gives +z, `z0x2` (lines 417–418) gives -z, and `z0x` (lines 419–420) gives |z|, so it cannot say which side the focus is on. Magnitudes of `z0x` and `z0x2` are correct. Pick one signed convention and document it.
+- Vector `xgrid`/`ygrid` do not work, although lines 242 and 65 try to support them: they end in `keyboard` or an indexing error (by reading).
+- With `power_threshold > 0`, `flattened_Exyz` is not padded back to the full third dimension, unlike the other results.
