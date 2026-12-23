@@ -6,6 +6,8 @@ Reviewed at commit `65711c3`. No example scripts were modified (`Msquared_class.
 
 ## Fix first
 
+**Follow-up:** items 2, 3, 4 and 6 have since been fixed. `propagate_demag` passed a MATLAB test against an analytic Gaussian (max field error 3.55e-14); the other fixes have not been run. Testing item 4 also found that `propagate_demag` returned the wrong output phase (missing a factor of `demag`), and item 6 also needed the beam-quality arrays saved; both are fixed. The entries below describe commit `65711c3`.
+
 | # | Script | Problem |
 |---|--------|---------|
 | 1 | `example_custom_fields_pw_mix_sp.m` | Input field is `sqrt(power)/2`, not V/m. About 1e5 too small (2.2e3 vs 2.5e8 V/m per wave), so essentially no SHG unless mlSNLO rescales it **(check)**. |
@@ -196,8 +198,8 @@ Reviewed at commit `65711c3`. No example scripts were modified (`Msquared_class.
 
 ### example_script_opg_vary_deltak.m
 - `keyboard;` and wrong label (item 2); header describes 2D-mix-SP SHG.
-- 0.3 ps grid is too short for 100 fs pulses with 156 fs walk-off; `nt = 1024` then gives a 0.3 fs step. About 2 ps and 256 points is more suitable.
-- Gain half-width exceeds the ±15 /mm sweep, and spectra are normalized, so expect little visible tuning.
+- 0.3 ps grid is too short for 100 fs pulses with 156 fs walk-off; `nt = 1024` then gives a 0.3 fs step. About 2 ps with `nt = 1024` is more suitable (±256 THz); this and `nz = 100` have since been set in both OPG batch scripts. A MATLAB run also showed sharp spectral peaks at 302·√n THz: these fit numerical phase matching at the z step (GDD 104 fs²/mm, `nz = 30`), not physics. `example_script_opg_vary_pump_energy.m` uses the same step and a ±853 THz range, so expect the same there.
+- An earlier version of these notes predicted little visible tuning. That was wrong: with the new settings, a MATLAB run shows the side peaks gone and the signal spectrum widening steadily from Δk = -15 to +15 /mm (about ±50 to ±100 THz). Curves are single noise-seeded shots and each is normalized.
 - Idler spectra are loaded and never plotted. No `clear inputs`.
 
 ### example_script_opg_vary_pump_energy.m

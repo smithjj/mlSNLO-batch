@@ -38,14 +38,14 @@ if calculate_curves
     inputs.opg_2d_wo_angles = [0,0,0];               % spatial walkoff angles (in milliradians)
     inputs.opg_2d_offset_wodir = [0,0];              % spatial offsets in walkoff directions (in mm)
     inputs.opg_2d_rad_curv = [1e7,1e7,1e7;1e7,1e7,1e7].';  % input beam radii of curvature (in mm in air) for [red1,red2,blue] and [in the walkoff direction;parallel to the walkoff direction]
-    inputs.opg_2d_nt = 512;                           % number of time points to consider
+    inputs.opg_2d_nt = 1024;                           % number of time points to consider
     inputs.opg_2d_nxny = [32,32];                    % number of spatial grid points in the walkoff direction, and perpendicular to walkoff direction
-    inputs.opg_2d_grid_duration = 0.3;               % total time to model (in ps)
+    inputs.opg_2d_grid_duration = 2;                 % total time to model (in ps)
     inputs.opg_2d_crystal_length = 0.5;              % length of nonlinear crystal (in mm)
     inputs.opg_2d_lx_ly = [2,2];                     % size of spatial grid (in mm) in walkoff direction, and perpendicular to walkoff direction
     inputs.opg_2d_deff = 30;                         % crystal nonlinear coefficient (in pm/V)
     inputs.opg_2d_deltak = 0;                        % phase mismatch (in rad/mm)
-    inputs.opg_2d_nz = 30;                           % number of (z) integration steps through the crystal
+    inputs.opg_2d_nz = 100;                           % number of (z) integration steps through the crystal
     inputs.opg_2d_dist_to_image = 0;                 % Distance from the crystal exit face to image plane (in mm) of the output beam profile displayed during the run and by the post-run fluence and movie buttons.
     
     %% call 2d mix sp, run model, load output
